@@ -349,38 +349,219 @@
     }
 
     /* =========================================
-       4. GALLERY (Placeholder 6-frame contact sheet)
+       4. GALLERY (Scattered editorial collage + Lightbox)
        ========================================= */
-    .gallery-grid {
+    .gallery-collage {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px 8px;
+      padding: 12px 4px 18px;
+      align-items: start;
     }
-    .gal-slot {
+    .gal-card {
+      position: relative;
+      background: var(--paper);
+      padding: 7px 7px 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: center;
+      color: var(--muted);
+    }
+    .gal-card:hover {
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+      z-index: 6 !important;
+    }
+    .gal-card:active {
+      transform: scale(0.97) rotate(0deg) !important;
+    }
+    .gal-card .gal-frame {
+      width: 100%;
       aspect-ratio: 4 / 5;
       background: var(--placeholder);
-      border: 1px solid var(--line);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
+      gap: 4px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.14em;
-      overflow: hidden;
-      cursor: pointer;
+      color: var(--muted);
     }
-    .gal-slot img {
+    .gal-card .gal-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+    .gal-card .gal-cap {
+      display: block;
+      margin-top: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    /* Editorial scattered placement (6 prints) */
+    .gal-card.s1 { grid-column: 1 / span 7; transform: rotate(-2.4deg); z-index: 3; }
+    .gal-card.s2 { grid-column: 7 / span 6; margin-top: 34px; margin-left: -14px; transform: rotate(2.8deg); z-index: 4; }
+    .gal-card.s2 .gal-frame { aspect-ratio: 3 / 4; }
+    .gal-card.s3 { grid-column: 2 / span 5; margin-top: -12px; transform: rotate(-3.2deg); z-index: 2; }
+    .gal-card.s3 .gal-frame { aspect-ratio: 1 / 1; }
+    .gal-card.s4 { grid-column: 7 / span 6; margin-top: -26px; transform: rotate(1.7deg); z-index: 3; }
+    .gal-card.s5 { grid-column: 1 / span 6; margin-top: -10px; transform: rotate(2.1deg); z-index: 4; }
+    .gal-card.s5 .gal-frame { aspect-ratio: 4 / 3; }
+    .gal-card.s6 { grid-column: 6 / span 7; margin-top: 12px; margin-left: -8px; transform: rotate(-2.1deg); z-index: 2; }
+
     .gal-note {
-      margin-top: 14px;
+      margin-top: 8px;
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(14, 14, 13, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lb-top {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(245, 245, 240, 0.85);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+    .lb-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F6F6F2;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .lb-frame {
+      width: 100%;
+      max-height: 70svh;
+      background: #232321;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 10px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.96);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox.open .lb-frame {
+      transform: scale(1);
+    }
+    .lb-frame img {
+      width: 100%;
+      max-height: 58svh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-empty {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 56svh;
+      background: #2C2C29;
+      color: rgba(235, 235, 228, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+    .lb-empty small {
+      font-family: 'Hahmlet', serif;
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+      color: rgba(235, 235, 228, 0.50);
+    }
+    .lb-caption {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', 'Hahmlet', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(245, 245, 240, 0.78);
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 19, 0.55);
+      color: #F6F6F2;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 210;
+    }
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+    .lb-hint {
+      position: absolute;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: rgba(245, 245, 240, 0.45);
     }
 
     /* =========================================
@@ -716,19 +897,37 @@
       <div class="dday-line" id="dday-line">규태 ♥ 규리의 결혼식이 다가오고 있어요</div>
     </section>
 
-    <!-- 4. 웨딩 갤러리 -->
+    <!-- 4. 웨딩 갤러리 (흐트러진 콜라주 + 터치 확대 라이트박스) -->
     <section aria-label="갤러리">
       <span class="kicker">GALLERY</span>
       <h2 class="sec-title">우리의 순간</h2>
-      <div class="gallery-grid">
-        <div class="gal-slot">PHOTO 01</div>
-        <div class="gal-slot">PHOTO 02</div>
-        <div class="gal-slot">PHOTO 03</div>
-        <div class="gal-slot">PHOTO 04</div>
-        <div class="gal-slot">PHOTO 05</div>
-        <div class="gal-slot">PHOTO 06</div>
+      <div class="gallery-collage" id="gallery-collage">
+        <button type="button" class="gal-card s1" data-idx="0" aria-label="사진 1 크게 보기">
+          <div class="gal-frame"><img src="cover.jpg" alt="규태와 규리 대표 사진" /></div>
+          <span class="gal-cap">NO. 01</span>
+        </button>
+        <button type="button" class="gal-card s2" data-idx="1" aria-label="사진 2 크게 보기">
+          <div class="gal-frame"><span>PHOTO 02</span></div>
+          <span class="gal-cap">NO. 02</span>
+        </button>
+        <button type="button" class="gal-card s3" data-idx="2" aria-label="사진 3 크게 보기">
+          <div class="gal-frame"><span>PHOTO 03</span></div>
+          <span class="gal-cap">NO. 03</span>
+        </button>
+        <button type="button" class="gal-card s4" data-idx="3" aria-label="사진 4 크게 보기">
+          <div class="gal-frame"><span>PHOTO 04</span></div>
+          <span class="gal-cap">NO. 04</span>
+        </button>
+        <button type="button" class="gal-card s5" data-idx="4" aria-label="사진 5 크게 보기">
+          <div class="gal-frame"><span>PHOTO 05</span></div>
+          <span class="gal-cap">NO. 05</span>
+        </button>
+        <button type="button" class="gal-card s6" data-idx="5" aria-label="사진 6 크게 보기">
+          <div class="gal-frame"><span>PHOTO 06</span></div>
+          <span class="gal-cap">NO. 06</span>
+        </button>
       </div>
-      <div class="gal-note">웨딩 촬영 사진 보내 주시면 바로 채워 넣을게요</div>
+      <div class="gal-note">사진을 누르면 크게 열리고 좌우로 넘겨 볼 수 있어요<br />웨딩 사진 보내 주시면 빈 칸도 바로 채워 넣을게요</div>
     </section>
 
     <!-- 5. 오시는 길 -->
@@ -827,6 +1026,23 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lb-top">
+      <span id="lb-counter">01 / 06</span>
+      <button type="button" class="lb-close" id="lb-close" aria-label="닫기">×</button>
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="이전 사진">‹</button>
+    <div class="lb-stage" id="lb-stage">
+      <div class="lb-frame">
+        <div id="lb-media"></div>
+        <div class="lb-caption" id="lb-caption"></div>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="다음 사진">›</button>
+    <div class="lb-hint">SWIPE OR TAP OUTSIDE TO CLOSE</div>
+  </div>
+
   <script>
     (function () {
       const toast = document.getElementById('toast');
@@ -898,6 +1114,82 @@
       document.getElementById('copy-link-btn').addEventListener('click', () => {
         copyText(window.location.href, '청첩장 주소가 복사되었습니다.');
       });
+
+      // Scattered Gallery Lightbox
+      const galleryItems = [
+        { src: 'cover.jpg', alt: '규태와 규리 대표 사진', caption: 'NO. 01 · OUR MOMENT' },
+        { src: null, label: 'PHOTO 02', caption: 'NO. 02 · 사진 추가 예정' },
+        { src: null, label: 'PHOTO 03', caption: 'NO. 03 · 사진 추가 예정' },
+        { src: null, label: 'PHOTO 04', caption: 'NO. 04 · 사진 추가 예정' },
+        { src: null, label: 'PHOTO 05', caption: 'NO. 05 · 사진 추가 예정' },
+        { src: null, label: 'PHOTO 06', caption: 'NO. 06 · 사진 추가 예정' }
+      ];
+
+      const lb = document.getElementById('lightbox');
+      const lbMedia = document.getElementById('lb-media');
+      const lbCaption = document.getElementById('lb-caption');
+      const lbCounter = document.getElementById('lb-counter');
+      let lbIdx = 0;
+
+      function renderLb(index) {
+        lbIdx = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[lbIdx];
+        lbCounter.textContent = String(lbIdx + 1).padStart(2, '0') + ' / ' + String(galleryItems.length).padStart(2, '0');
+        lbCaption.textContent = item.caption || '';
+        if (item.src) {
+          lbMedia.innerHTML = '<img src="' + item.src + '" alt="' + (item.alt || '') + '" />';
+        } else {
+          lbMedia.innerHTML = '<div class="lb-empty"><span>' + item.label + '</span><small>웨딩 사진을 보내 주시면 여기에 채워져요</small></div>';
+        }
+      }
+
+      function openLb(idx) {
+        renderLb(idx);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.gal-card').forEach((card) => {
+        card.addEventListener('click', () => openLb(Number(card.dataset.idx)));
+      });
+
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      document.getElementById('lb-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLb(lbIdx - 1);
+      });
+      document.getElementById('lb-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLb(lbIdx + 1);
+      });
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.id === 'lb-stage') closeLb();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') renderLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') renderLb(lbIdx + 1);
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      lb.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          renderLb(dx > 0 ? lbIdx - 1 : lbIdx + 1);
+        }
+      }, { passive: true });
     })();
   </script>
 </body>
