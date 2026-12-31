@@ -27,7 +27,7 @@
   <!-- Google Fonts for standalone web hosting (falls back cleanly inside offline preview) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hahmlet:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Caveat:wght@500;600&family=Hahmlet:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
 
   <style>
     /*
@@ -372,10 +372,10 @@
       position: absolute;
       inset: 0;
       margin: auto;
-      width: 248px;
+      width: 252px;
       background: var(--paper);
       border: 1px solid var(--line);
-      padding: 12px 12px 34px;
+      padding: 12px 12px 22px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
       transform-origin: center 75%;
       transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, box-shadow 0.38s ease;
@@ -405,15 +405,34 @@
       display: block;
       pointer-events: none;
     }
-    .p-card .p-cap {
-      margin-top: 12px;
+    .p-card .p-note {
+      margin-top: 10px;
+      min-height: 46px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      color: var(--muted);
+      justify-content: center;
+      gap: 1px;
+      text-align: center;
+      color: #20201E;
+      transform: rotate(-0.8deg);
+    }
+    @media (prefers-color-scheme: dark) {
+      .p-card .p-note { color: #EAEAE4; }
+    }
+    .p-card .p-date {
+      font-family: 'Caveat', 'Nanum Pen Script', cursive;
+      font-size: 15px;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      opacity: 0.68;
+    }
+    .p-card .p-hand {
+      font-family: 'Nanum Pen Script', 'Caveat', cursive;
+      font-size: 23px;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+      word-break: keep-all;
     }
     /* Flying off animation when flipped */
     .p-card.flip-out-left {
@@ -1140,14 +1159,14 @@
         copyText(window.location.href, '청첩장 주소가 복사되었습니다.');
       });
 
-      // Tangled Polaroid Stack + Lightbox
+      // Tangled Polaroid Stack + Lightbox (with handwritten marker notes)
       const galleryItems = [
-        { src: 'cover.jpg', alt: '규태와 규리 대표 사진', num: 'NO. 01', caption: 'OUR MOMENT' },
-        { src: null, label: 'PHOTO 02', num: 'NO. 02', caption: '사진 추가 예정' },
-        { src: null, label: 'PHOTO 03', num: 'NO. 03', caption: '사진 추가 예정' },
-        { src: null, label: 'PHOTO 04', num: 'NO. 04', caption: '사진 추가 예정' },
-        { src: null, label: 'PHOTO 05', num: 'NO. 05', caption: '사진 추가 예정' },
-        { src: null, label: 'PHOTO 06', num: 'NO. 06', caption: '사진 추가 예정' }
+        { src: 'cover.jpg', alt: '규태와 규리 대표 사진', date: '2026.04.07', caption: '숲 아래, 마주 본 날' },
+        { src: null, label: 'PHOTO 02', date: 'YYYY.MM.DD', caption: '여기에 짧은 메모를 적어요' },
+        { src: null, label: 'PHOTO 03', date: 'YYYY.MM.DD', caption: '둘만의 한 줄 기록' },
+        { src: null, label: 'PHOTO 04', date: 'YYYY.MM.DD', caption: '그날의 공기, 기억' },
+        { src: null, label: 'PHOTO 05', date: 'YYYY.MM.DD', caption: '함께 웃던 순간' },
+        { src: null, label: 'PHOTO 06', date: '2027.04.17', caption: '그리고 우리의 결혼식' }
       ];
 
       // Organic tangled offsets (top card sits slightly tilted, rest peek messily behind)
@@ -1165,15 +1184,19 @@
       let pileIdx = 0;
       let isFlipping = false;
 
-      const cardEls = galleryItems.map((item) => {
+      const cardEls = galleryItems.map((item, idx) => {
         const card = document.createElement('div');
         card.className = 'p-card';
         const inner = item.src
           ? '<img src="' + item.src + '" alt="' + (item.alt || '') + '" />'
           : '<span>' + item.label + '</span>';
+        const noteTilt = (idx % 2 === 0 ? -0.9 : 0.7).toFixed(1);
         card.innerHTML =
           '<div class="p-frame">' + inner + '</div>' +
-          '<div class="p-cap"><span>' + item.num + '</span><span>' + item.caption + '</span></div>';
+          '<div class="p-note" style="transform: rotate(' + noteTilt + 'deg)">' +
+            '<span class="p-date">' + item.date + '</span>' +
+            '<span class="p-hand">' + item.caption + '</span>' +
+          '</div>';
         pileEl.appendChild(card);
         return card;
       });
@@ -1262,7 +1285,7 @@
         lbIdx = (index + galleryItems.length) % galleryItems.length;
         const item = galleryItems[lbIdx];
         lbCounter.textContent = String(lbIdx + 1).padStart(2, '0') + ' / ' + String(galleryItems.length).padStart(2, '0');
-        lbCaption.textContent = item.num + ' · ' + item.caption;
+        lbCaption.textContent = item.date + ' · ' + item.caption;
         if (item.src) {
           lbMedia.innerHTML = '<img src="' + item.src + '" alt="' + (item.alt || '') + '" />';
         } else {
