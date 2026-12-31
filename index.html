@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- =====================================================================
+       카카오톡 · SNS 링크 미리보기(Open Graph) 설정
+       GitHub Pages(https://taeri210616-sketch.github.io/Kyutae-Gyuri-Wedding/)에
+       맞춘 절대 주소입니다. 카톡으로 보낼 때 사진과 문구가 깔끔하게 노출됩니다.
+       ===================================================================== -->
+  <title>규태 ♥ 규리 결혼합니다</title>
+  <meta name="description" content="2027년 4월 17일 (토) 오후 4시 20분 · 서울웨딩타워" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KYUTAE & GYURI" />
+  <meta property="og:title" content="규태 ♥ 규리 결혼합니다" />
+  <meta property="og:description" content="2027.04.17 (토) PM 16:20 · 서울웨딩타워" />
+  <meta property="og:url" content="https://taeri210616-sketch.github.io/Kyutae-Gyuri-Wedding/" />
+  <meta property="og:image" content="https://taeri210616-sketch.github.io/Kyutae-Gyuri-Wedding/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="규태 ♥ 규리 결혼합니다" />
+  <meta name="twitter:description" content="2027.04.17 (토) PM 16:20 · 서울웨딩타워" />
+  <meta name="twitter:image" content="https://taeri210616-sketch.github.io/Kyutae-Gyuri-Wedding/og-cover.jpg" />
+
+  <!-- Google Fonts for standalone web hosting (falls back cleanly inside offline preview) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hahmlet:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /*
+      Design mood: Restrained editorial cotton-paper wedding invitation
+      Inspired by user's embossed postage-stamp reference (IMG_5337).
+      - Ground: matte dove-gray cotton paper (#ECEDEB) with subtle grain overlay
+      - Ink: deep graphite (#1A1A1A), slate secondary (#5E605C), fine hairlines
+      - Generous negative space, calm vertical rhythm, zero loud colors or clutter.
+    */
+
+    :root {
+      --bg: #ECEDEB;
+      --paper: #F6F6F4;
+      --surface: #FAFAF8;
+      --ink: #1A1A1A;
+      --ink-soft: #3D3E3B;
+      --muted: #666863;
+      --line: rgba(26, 26, 26, 0.14);
+      --line-strong: rgba(26, 26, 26, 0.30);
+      --placeholder: #DDDFDB;
+      --shadow-stamp: rgba(0, 0, 0, 0.10);
+      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.05);
+      --grain: 0.04;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --paper: #1C1C1B;
+        --surface: #222220;
+        --ink: #EFEFEB;
+        --ink-soft: #CECECA;
+        --muted: #989A95;
+        --line: rgba(239, 239, 235, 0.14);
+        --line-strong: rgba(239, 239, 235, 0.30);
+        --placeholder: #2D2D2A;
+        --shadow-stamp: rgba(0, 0, 0, 0.50);
+        --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.32);
+        --grain: 0.055;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hahmlet', 'Pretendard', -apple-system, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Fine cotton-paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--grain);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 26px calc(76px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal section spacing */
+    section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    section:first-of-type {
+      border-top: none;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    h2.sec-title {
+      margin: 0 0 24px;
+      font-family: 'Hahmlet', serif;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    /* =========================================
+       1. COVER (Reference IMG_5337 exact calm mood)
+       ========================================= */
+    .cover {
+      min-height: 92svh;
+      padding: 72px 0 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      border-top: none;
+    }
+
+    .stamp-frame {
+      position: relative;
+      width: min(210px, 56vw);
+      padding: 15px;
+      background:
+        radial-gradient(circle, transparent 5px, var(--paper) 5.5px) -8px -8px / 16px 16px repeat;
+      filter: drop-shadow(0 8px 18px var(--shadow-stamp));
+    }
+    .stamp-frame::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+    .stamp-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--placeholder);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      line-height: 1.7;
+    }
+    .stamp-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.04);
+      display: block;
+    }
+
+    .cover-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', 'Hahmlet', monospace;
+      color: var(--ink-soft);
+      letter-spacing: 0.12em;
+    }
+    .cover-line-sm {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+    }
+    .cover-names {
+      font-family: 'Bodoni Moda', 'Hahmlet', serif;
+      font-size: clamp(22px, 6.2vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+    .cover-datetime {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      line-height: 1.85;
+      color: var(--ink-soft);
+    }
+    .cover-venue {
+      font-family: 'Hahmlet', serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .scroll-cue {
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* =========================================
+       2. INVITATION GREETING & PARENTS
+       ========================================= */
+    .greeting-body {
+      font-size: 15px;
+      line-height: 2.05;
+      color: var(--ink-soft);
+      font-weight: 300;
+      word-break: keep-all;
+      margin: 0 auto 38px;
+      max-width: 340px;
+    }
+
+    .family-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--ink);
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .family-row {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .family-row .rel {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 3px;
+    }
+    .family-row .name {
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .placeholder-tag {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* =========================================
+       3. CALENDAR & D-DAY
+       ========================================= */
+    .cal-date-head {
+      font-family: 'JetBrains Mono', 'Hahmlet', monospace;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .cal-time-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .calendar {
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 24px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .cal-dow {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding-bottom: 6px;
+    }
+    .cal-day {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-day.sun { color: var(--muted); }
+    .cal-day.wedding {
+      position: relative;
+      color: var(--surface);
+      font-weight: 500;
+    }
+    .cal-day.wedding::before {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      z-index: -1;
+    }
+    .dday-line {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+    .dday-line strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* =========================================
+       4. GALLERY (Placeholder 6-frame contact sheet)
+       ========================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .gal-slot {
+      aspect-ratio: 4 / 5;
+      background: var(--placeholder);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gal-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gal-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       5. LOCATION (Seoul Wedding Tower verified info)
+       ========================================= */
+    .venue-name {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    .venue-addr {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .venue-tel {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .venue-tel a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .map-placeholder .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .flat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Pretendard', 'Hahmlet', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .flat-btn:active {
+      opacity: 0.7;
+      transform: scale(0.97);
+    }
+
+    .transit-list {
+      text-align: left;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .transit-item .t-label {
+      font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .transit-item .t-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    /* =========================================
+       6. ACCOUNTS ACCORDION
+       ========================================= */
+    .acc-intro {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+    .acc-box {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .acc-trigger {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px 18px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Hahmlet', serif;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .acc-trigger .arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.25s ease;
+    }
+    .acc-box.open .acc-trigger .arrow {
+      transform: rotate(180deg);
+    }
+    .acc-panel {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 14px 18px;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--surface);
+    }
+    .acc-box.open .acc-panel {
+      display: flex;
+    }
+    .acct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .acct-info {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .acct-info .holder {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+    .copy-mini {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-family: 'Pretendard', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       7. RSVP & SHARE FOOTER
+       ========================================= */
+    .rsvp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 300px;
+      min-height: 50px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+      font-family: 'Hahmlet', serif;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      margin: 8px auto 0;
+    }
+
+    .footer {
+      padding: 40px 0 12px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .share-link-btn {
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-family: 'Pretendard', 'Hahmlet', sans-serif;
+      cursor: pointer;
+    }
+    .footer-sign {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* Toast notice */
+    .toast {
+      position: fixed;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      font-size: 12.5px;
+      font-family: 'Pretendard', sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+
+    <!-- 1. 표지 (절제된 우표 프레임 무드) -->
+    <section class="cover" aria-label="청첩장 표지">
+      <div class="stamp-frame">
+        <div class="stamp-photo">
+          <img src="cover.jpg" alt="규태와 규리" />
+        </div>
+      </div>
+
+      <div class="cover-text">
+        <span class="cover-line-sm">THE WEDDING OF</span>
+        <div class="cover-names">KYUTAE &amp; GYURI</div>
+        <div class="cover-datetime">
+          APRIL 17, 2027<br />
+          PM 16 : 20
+        </div>
+        <div class="cover-venue">서울웨딩타워</div>
+      </div>
+
+      <div class="scroll-cue">SCROLL ↓</div>
+    </section>
+
+    <!-- 2. 초대합니다 & 혼주 소개 -->
+    <section aria-label="초대 말씀">
+      <span class="kicker">INVITATION</span>
+      <h2 class="sec-title">소중한 분들을 초대합니다</h2>
+      <p class="greeting-body">
+        함께 걸어온 계절마다<br />
+        서로의 가장 따뜻한 편이 되어 주었습니다.<br /><br />
+        이제 두 사람이 한마음으로<br />
+        새로운 시작을 약속하려 합니다.<br /><br />
+        귀한 걸음으로 축복해 주시면<br />
+        더없는 기쁨으로 간직하겠습니다.
+      </p>
+
+      <div class="family-block">
+        <div class="family-row">
+          <span class="name placeholder-tag">아버님</span>
+          <span class="rel">·</span>
+          <span class="name placeholder-tag">어머님</span>
+          <span class="rel">의 장남</span>
+          <span class="name">규태</span>
+        </div>
+        <div class="family-row">
+          <span class="name placeholder-tag">아버님</span>
+          <span class="rel">·</span>
+          <span class="name placeholder-tag">어머님</span>
+          <span class="rel">의 장녀</span>
+          <span class="name">규리</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 예식 일시 & 달력 -->
+    <section aria-label="예식 일시">
+      <span class="kicker">THE DAY</span>
+      <div class="cal-date-head">2027. 04. 17</div>
+      <div class="cal-time-sub">토요일 오후 4시 20분</div>
+
+      <div class="calendar" aria-label="2027년 4월 달력">
+        <div class="cal-grid">
+          <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div>
+          <div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
+
+          <!-- 2027년 4월 1일은 목요일 -->
+          <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div>
+          <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+
+          <div class="cal-day sun">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div>
+          <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
+
+          <div class="cal-day sun">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div>
+          <div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day wedding">17</div>
+
+          <div class="cal-day sun">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div>
+          <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
+
+          <div class="cal-day sun">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div>
+          <div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day"></div>
+        </div>
+      </div>
+
+      <div class="dday-line" id="dday-line">규태 ♥ 규리의 결혼식이 다가오고 있어요</div>
+    </section>
+
+    <!-- 4. 웨딩 갤러리 -->
+    <section aria-label="갤러리">
+      <span class="kicker">GALLERY</span>
+      <h2 class="sec-title">우리의 순간</h2>
+      <div class="gallery-grid">
+        <div class="gal-slot">PHOTO 01</div>
+        <div class="gal-slot">PHOTO 02</div>
+        <div class="gal-slot">PHOTO 03</div>
+        <div class="gal-slot">PHOTO 04</div>
+        <div class="gal-slot">PHOTO 05</div>
+        <div class="gal-slot">PHOTO 06</div>
+      </div>
+      <div class="gal-note">웨딩 촬영 사진 보내 주시면 바로 채워 넣을게요</div>
+    </section>
+
+    <!-- 5. 오시는 길 -->
+    <section aria-label="오시는 길">
+      <span class="kicker">LOCATION</span>
+      <h2 class="sec-title">오시는 길</h2>
+
+      <div class="venue-name">서울웨딩타워</div>
+      <div class="venue-addr">서울 송파구 양재대로 932 가락몰 타워 2층</div>
+      <div class="venue-tel">TEL <a href="tel:02-463-5000">02-463-5000</a></div>
+
+      <div class="map-placeholder">
+        <span class="mono">MAP</span>
+        <span>약도 이미지 자리 (하단 버튼으로 지도 앱 연결)</span>
+      </div>
+
+      <div class="btn-row">
+        <a class="flat-btn" href="https://map.naver.com/p/search/서울웨딩타워" target="_blank" rel="noopener">네이버지도</a>
+        <a class="flat-btn" href="https://map.kakao.com/link/search/서울웨딩타워" target="_blank" rel="noopener">카카오맵</a>
+        <button type="button" class="flat-btn" id="copy-addr-btn">주소 복사</button>
+      </div>
+
+      <div class="transit-list">
+        <div class="transit-item">
+          <div class="t-label">SUBWAY · 지하철</div>
+          <div class="t-desc">3·8호선 가락시장역 2번 출구 도보 약 3분</div>
+        </div>
+        <div class="transit-item">
+          <div class="t-label">CAR · 주차 안내</div>
+          <div class="t-desc">가락몰 동문 지하주차장 이용 (약 2,000대 수용 · 무료 주차 시간 확인 예정)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 마음 전하실 곳 -->
+    <section aria-label="마음 전하실 곳">
+      <span class="kicker">ACCOUNT</span>
+      <h2 class="sec-title">마음 전하실 곳</h2>
+      <p class="acc-intro">
+        참석이 어려우신 분들을 위해<br />
+        계좌번호를 함께 안내해 드립니다.
+      </p>
+
+      <div class="acc-box">
+        <button type="button" class="acc-trigger">
+          <span>신랑측 계좌번호</span>
+          <span class="arrow">↓</span>
+        </button>
+        <div class="acc-panel">
+          <div class="acct-row">
+            <div class="acct-info"><span class="holder">신랑 규태</span><br />은행명 · 계좌번호 입력 예정</div>
+            <button type="button" class="copy-mini" data-copy="신랑 계좌번호">복사</button>
+          </div>
+          <div class="acct-row">
+            <div class="acct-info"><span class="holder">혼주 아버님</span><br />은행명 · 계좌번호 입력 예정</div>
+            <button type="button" class="copy-mini" data-copy="신랑측 혼주 계좌번호">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-box">
+        <button type="button" class="acc-trigger">
+          <span>신부측 계좌번호</span>
+          <span class="arrow">↓</span>
+        </button>
+        <div class="acc-panel">
+          <div class="acct-row">
+            <div class="acct-info"><span class="holder">신부 규리</span><br />은행명 · 계좌번호 입력 예정</div>
+            <button type="button" class="copy-mini" data-copy="신부 계좌번호">복사</button>
+          </div>
+          <div class="acct-row">
+            <div class="acct-info"><span class="holder">혼주 아버님</span><br />은행명 · 계좌번호 입력 예정</div>
+            <button type="button" class="copy-mini" data-copy="신부측 혼주 계좌번호">복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 참석 여부 전달 (선택) -->
+    <section aria-label="참석 여부 전달">
+      <span class="kicker">RSVP</span>
+      <h2 class="sec-title">참석 여부 전달</h2>
+      <p class="acc-intro">
+        식사 및 좌석 준비를 위해<br />
+        참석 여부를 미리 알려 주시면 감사하겠습니다.
+      </p>
+      <button type="button" class="rsvp-btn" id="rsvp-btn">참석 의사 전달하기 (구글 폼 연결 예정)</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <button type="button" class="share-link-btn" id="copy-link-btn">청첩장 링크 복사하기</button>
+      <div class="footer-sign">KYUTAE &amp; GYURI · 2027. 04. 17</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(msg || '복사되었습니다.');
+        } catch (e) {
+          showToast('복사에 실패했습니다. 직접 선택해 주세요.');
+        }
+      }
+
+      // Live D-day calculation (Korea time)
+      const target = new Date('2027-04-17T16:20:00+09:00');
+      const now = new Date();
+      const diffMs = target.setHours(0,0,0,0) - now.setHours(0,0,0,0);
+      const days = Math.round(diffMs / 86400000);
+      const ddayEl = document.getElementById('dday-line');
+      if (days > 0) {
+        ddayEl.innerHTML = '규태, 규리의 결혼식이 <strong>' + days + '일</strong> 남았습니다.';
+      } else if (days === 0) {
+        ddayEl.innerHTML = '오늘, <strong>규태와 규리가 결혼합니다.</strong>';
+      } else {
+        ddayEl.innerHTML = '결혼식으로부터 <strong>' + Math.abs(days) + '일</strong>이 지났습니다.';
+      }
+
+      // Accordion toggles
+      document.querySelectorAll('.acc-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('.acc-box').classList.toggle('open');
+        });
+      });
+
+      // Copy buttons
+      document.getElementById('copy-addr-btn').addEventListener('click', () => {
+        copyText('서울 송파구 양재대로 932 가락몰 타워 2층 서울웨딩타워', '주소가 복사되었습니다.');
+      });
+
+      document.querySelectorAll('.copy-mini').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.copy, '예시 계좌가 복사되었습니다.');
+        });
+      });
+
+      document.getElementById('rsvp-btn').addEventListener('click', () => {
+        showToast('구글 폼 주소를 알려 주시면 바로 연결해 드릴게요!');
+      });
+
+      document.getElementById('copy-link-btn').addEventListener('click', () => {
+        copyText(window.location.href, '청첩장 주소가 복사되었습니다.');
+      });
+    })();
+  </script>
+</body>
+</html>
