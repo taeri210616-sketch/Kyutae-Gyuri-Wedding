@@ -997,9 +997,151 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* =========================================
+       0. TRANSLUCENT VELLUM ENVELOPE INTRO (Reference IMG_5448)
+       ========================================= */
+    body.env-locked {
+      overflow: hidden;
+      height: 100svh;
+      touch-action: none;
+    }
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.2%;
+      background-color: rgba(230, 231, 225, 0.72);
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)' opacity='0.065'/%3E%3C/svg%3E");
+      -webkit-backdrop-filter: blur(7px) saturate(0.92);
+      backdrop-filter: blur(7px) saturate(0.92);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.72s;
+      will-change: transform;
+    }
+    .env-top {
+      top: 0;
+      z-index: 2;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.55),
+        0 6px 18px rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(40, 38, 34, 0.14);
+    }
+    .env-bottom {
+      bottom: 0;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      .env-flap {
+        background-color: rgba(28, 28, 26, 0.72);
+      }
+      .env-top {
+        border-bottom-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      width: min(192px, 50vw);
+      height: auto;
+      aspect-ratio: 310 / 114;
+      background: #F7F6F2;
+      border-radius: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%) rotate(-5.5deg);
+      box-shadow:
+        0 8px 22px rgba(24, 22, 18, 0.13),
+        0 1px 3px rgba(24, 22, 18, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+      will-change: transform, opacity;
+    }
+    .env-seal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='st'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23st)'/%3E%3C/svg%3E");
+    }
+    .env-seal img {
+      width: 48%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .env-hint {
+      position: absolute;
+      left: 50%;
+      bottom: calc(36px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.75;
+      white-space: nowrap;
+      transition: opacity 0.3s ease;
+      animation: envHintPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes envHintPulse {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.86; }
+    }
+
+    /* Open motion sequence */
+    .envelope-overlay.is-opening .env-seal {
+      transform: translate(-50%, -62%) rotate(-9deg) scale(1.06);
+      opacity: 0;
+    }
+    .envelope-overlay.is-opening .env-hint {
+      opacity: 0;
+      animation: none;
+    }
+    .envelope-overlay.is-open .env-top {
+      transform: translateY(-104%);
+      opacity: 0;
+    }
+    .envelope-overlay.is-open .env-bottom {
+      transform: translateY(104%);
+      opacity: 0;
+    }
+    .envelope-overlay.is-gone {
+      display: none;
+    }
   </style>
 </head>
-<body>
+<body class="env-locked">
+  <!-- 0. 반투명 벨럼(트레싱지) 편지 봉투 오프닝 -->
+  <div class="envelope-overlay" id="envelopeOverlay" role="button" tabindex="0" aria-label="터치해서 청첩장 봉투 열기">
+    <div class="env-flap env-top"></div>
+    <div class="env-flap env-bottom"></div>
+    <div class="env-seal">
+      <img src="seal-cherubs.png" alt="" />
+    </div>
+    <div class="env-hint">Tap to open</div>
+  </div>
+
   <main class="sheet">
 
     <!-- 1. 표지 (절제된 우표 프레임 무드) -->
@@ -1484,6 +1626,34 @@
           renderLb(dx > 0 ? lbIdx - 1 : lbIdx + 1);
         }
       }, { passive: true });
+    })();
+
+    // Translucent vellum envelope opener
+    (function () {
+      const overlay = document.getElementById('envelopeOverlay');
+      if (!overlay) return;
+      let opened = false;
+
+      function openEnvelope() {
+        if (opened) return;
+        opened = true;
+        overlay.classList.add('is-opening');
+        setTimeout(() => {
+          overlay.classList.add('is-open');
+          document.body.classList.remove('env-locked');
+        }, 260);
+        setTimeout(() => {
+          overlay.classList.add('is-gone');
+        }, 1480);
+      }
+
+      overlay.addEventListener('click', openEnvelope);
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
     })();
   </script>
 </body>
