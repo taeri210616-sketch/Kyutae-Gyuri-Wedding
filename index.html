@@ -39,18 +39,18 @@
     */
 
     :root {
-      --bg: #ECEDEB;
-      --paper: #F6F6F4;
-      --surface: #FAFAF8;
+      --bg: #D9DAD4;
+      --paper: #E6E7E2;
+      --surface: #F2F3EE;
       --ink: #1A1A1A;
       --ink-soft: #3D3E3B;
-      --muted: #666863;
+      --muted: #5C5E59;
       --line: rgba(26, 26, 26, 0.14);
       --line-strong: rgba(26, 26, 26, 0.30);
-      --placeholder: #DDDFDB;
+      --placeholder: #CFD0CB;
       --shadow-stamp: rgba(0, 0, 0, 0.12);
       --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.05);
-      --grain: 0.085;
+      --grain: 0.065;
       --accent-script: #8B2B36;
       --sage-bg: #6F7F63;
       --sage-ink: #F5F5EE;
@@ -163,53 +163,23 @@
       border-top: none;
     }
 
-    /* Embossed dot postage-stamp frame (Reference IMG_5362) */
+    /* Real tactile blind-embossed cotton-paper postage-stamp frame (Reference IMG_5362) */
     .stamp-frame {
       position: relative;
-      width: min(226px, 60vw);
-      padding: 20px;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,0.92) 1.6px, rgba(0,0,0,0.09) 2.9px, transparent 3.6px),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.06'/%3E%3C/svg%3E");
-      background-size: 16px 16px, 180px 180px;
-      background-position: 8px 8px, 0 0;
-      border-radius: 3px;
-      box-shadow:
-        0 12px 28px var(--shadow-stamp),
-        0 2px 5px rgba(0,0,0,0.05),
-        inset 0 1px 0 rgba(255,255,255,0.85),
-        inset 0 -1px 0 rgba(0,0,0,0.06);
-    }
-    @media (prefers-color-scheme: dark) {
-      .stamp-frame {
-        background-image:
-          radial-gradient(circle, rgba(255,255,255,0.28) 1.6px, rgba(0,0,0,0.45) 3px, transparent 3.7px),
-          url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.08'/%3E%3C/svg%3E");
-      }
-    }
-    /* Delicate scalloped edge inside the embossed dots */
-    .stamp-inner-border {
-      padding: 6px;
-      background:
-        radial-gradient(circle, transparent 3.4px, var(--paper) 3.8px) -4px -4px / 11px 11px repeat;
-      box-shadow: inset 0 0 0 1px var(--line);
+      width: min(312px, 84vw);
+      aspect-ratio: 504 / 578;
+      margin: -18px auto -16px;
+      user-select: none;
     }
     .stamp-photo {
-      width: 100%;
-      aspect-ratio: 3 / 4;
+      position: absolute;
+      left: 24.4%;
+      top: 19.0%;
+      width: 51.4%;
+      height: 62.7%;
       background: var(--placeholder);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      line-height: 1.7;
-      box-shadow: inset 0 1px 4px rgba(0,0,0,0.12);
+      z-index: 1;
     }
     .stamp-photo img {
       width: 100%;
@@ -217,6 +187,19 @@
       object-fit: cover;
       filter: grayscale(100%) contrast(1.04);
       display: block;
+    }
+    .stamp-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .stamp-overlay {
+        filter: invert(0.86) brightness(0.92) contrast(1.08);
+      }
     }
 
     .cover-text {
@@ -1005,11 +988,10 @@
     <!-- 1. 표지 (절제된 우표 프레임 무드) -->
     <section class="cover" aria-label="청첩장 표지">
       <div class="stamp-frame">
-        <div class="stamp-inner-border">
-          <div class="stamp-photo">
-            <img src="cover.jpg" alt="규태와 규리" />
-          </div>
+        <div class="stamp-photo">
+          <img src="cover.jpg" alt="규태와 규리" />
         </div>
+        <img class="stamp-overlay" src="stamp-emboss.png" alt="" aria-hidden="true" />
       </div>
 
       <div class="cover-text">
