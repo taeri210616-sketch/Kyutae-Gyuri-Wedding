@@ -48,9 +48,13 @@
       --line: rgba(26, 26, 26, 0.14);
       --line-strong: rgba(26, 26, 26, 0.30);
       --placeholder: #DDDFDB;
-      --shadow-stamp: rgba(0, 0, 0, 0.10);
+      --shadow-stamp: rgba(0, 0, 0, 0.12);
       --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.05);
-      --grain: 0.04;
+      --grain: 0.085;
+      --accent-script: #8B2B36;
+      --sage-bg: #6F7F63;
+      --sage-ink: #F5F5EE;
+      --sage-muted: rgba(245, 245, 238, 0.78);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -66,7 +70,11 @@
         --placeholder: #2D2D2A;
         --shadow-stamp: rgba(0, 0, 0, 0.50);
         --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.32);
-        --grain: 0.055;
+        --grain: 0.095;
+        --accent-script: #D87782;
+        --sage-bg: #35412E;
+        --sage-ink: #F0F2E8;
+        --sage-muted: rgba(240, 242, 232, 0.75);
       }
     }
 
@@ -86,7 +94,7 @@
       overflow-x: hidden;
     }
 
-    /* Fine cotton-paper texture */
+    /* Fine cotton-paper texture with subtle tactile fiber warmth */
     body::before {
       content: "";
       position: fixed;
@@ -94,7 +102,11 @@
       pointer-events: none;
       z-index: 0;
       opacity: var(--grain);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    @media (prefers-color-scheme: dark) {
+      body::before { mix-blend-mode: screen; }
     }
 
     .sheet {
@@ -151,20 +163,37 @@
       border-top: none;
     }
 
+    /* Embossed dot postage-stamp frame (Reference IMG_5362) */
     .stamp-frame {
       position: relative;
-      width: min(210px, 56vw);
-      padding: 15px;
-      background:
-        radial-gradient(circle, transparent 5px, var(--paper) 5.5px) -8px -8px / 16px 16px repeat;
-      filter: drop-shadow(0 8px 18px var(--shadow-stamp));
+      width: min(226px, 60vw);
+      padding: 20px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.92) 1.6px, rgba(0,0,0,0.09) 2.9px, transparent 3.6px),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.06'/%3E%3C/svg%3E");
+      background-size: 16px 16px, 180px 180px;
+      background-position: 8px 8px, 0 0;
+      border-radius: 3px;
+      box-shadow:
+        0 12px 28px var(--shadow-stamp),
+        0 2px 5px rgba(0,0,0,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.85),
+        inset 0 -1px 0 rgba(0,0,0,0.06);
     }
-    .stamp-frame::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid var(--line);
-      pointer-events: none;
+    @media (prefers-color-scheme: dark) {
+      .stamp-frame {
+        background-image:
+          radial-gradient(circle, rgba(255,255,255,0.28) 1.6px, rgba(0,0,0,0.45) 3px, transparent 3.7px),
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.08'/%3E%3C/svg%3E");
+      }
+    }
+    /* Delicate scalloped edge inside the embossed dots */
+    .stamp-inner-border {
+      padding: 6px;
+      background:
+        radial-gradient(circle, transparent 3.4px, var(--paper) 3.8px) -4px -4px / 11px 11px repeat;
+      box-shadow: inset 0 0 0 1px var(--line);
     }
     .stamp-photo {
       width: 100%;
@@ -180,6 +209,7 @@
       font-size: 10px;
       letter-spacing: 0.14em;
       line-height: 1.7;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.12);
     }
     .stamp-photo img {
       width: 100%;
@@ -238,16 +268,65 @@
     }
 
     /* =========================================
-       2. INVITATION GREETING & PARENTS
+       2. INVITATION GREETING (Handwritten overlap — Reference IMG_5364)
        ========================================= */
+    .script-moment {
+      position: relative;
+      margin: 8px auto 40px;
+      max-width: 380px;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: left;
+    }
+    .script-photo-wrap {
+      width: 66%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--placeholder);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      transform: translateY(6px);
+    }
+    .script-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.03) brightness(1.02);
+      display: block;
+    }
+    .script-overlay-text {
+      position: absolute;
+      left: -4px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-2.2deg);
+      width: 64%;
+      z-index: 2;
+      font-family: 'Nanum Pen Script', 'Caveat', cursive;
+      font-size: clamp(23px, 6.2vw, 27px);
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      color: var(--accent-script);
+      word-break: keep-all;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+      pointer-events: none;
+    }
+    .script-overlay-text .script-en {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      line-height: 1.15;
+      opacity: 0.85;
+    }
     .greeting-body {
-      font-size: 15px;
-      line-height: 2.05;
+      font-size: 14.5px;
+      line-height: 2.0;
       color: var(--ink-soft);
       font-weight: 300;
       word-break: keep-all;
-      margin: 0 auto 38px;
-      max-width: 340px;
+      margin: 0 auto 34px;
+      max-width: 320px;
     }
 
     .family-block {
@@ -349,14 +428,63 @@
     }
 
     /* =========================================
-       4. GALLERY (Tangled Polaroid Stack — tap/swipe to flip one by one)
+       4. GALLERY (Spring sage textured paper band + Washi tape + Tangled Polaroid Stack)
        ========================================= */
+    .gallery-band {
+      position: relative;
+      margin: 0 -26px;
+      padding: 64px 26px 68px;
+      border-top: none;
+      background-color: var(--sage-bg);
+      color: var(--sage-ink);
+      overflow: hidden;
+    }
+    .gallery-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    .gallery-band > * { position: relative; z-index: 1; }
+    .gallery-band .kicker { color: var(--sage-muted); }
+    .gallery-band h2.sec-title { color: var(--sage-ink); margin-bottom: 28px; }
+    .gallery-band .pile-controls { color: var(--sage-ink); }
+    .gallery-band .pile-btn {
+      border-color: rgba(245, 245, 238, 0.45);
+      background: rgba(245, 245, 238, 0.12);
+      color: var(--sage-ink);
+    }
+    .gallery-band .pile-zoom-btn {
+      border-color: rgba(245, 245, 238, 0.4);
+      color: var(--sage-ink);
+    }
+    .gallery-band .gal-note { color: var(--sage-muted); }
+
+    /* Torn translucent masking/washi tape pinned above the polaroid pile (Reference IMG_5363) */
+    .washi-tape {
+      width: 96px;
+      height: 22px;
+      margin: 0 auto -18px;
+      position: relative;
+      z-index: 20;
+      background: rgba(238, 229, 206, 0.72);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transform: rotate(-2.5deg);
+      clip-path: polygon(2% 8%, 9% 0%, 19% 12%, 34% 2%, 52% 10%, 69% 0%, 84% 11%, 98% 3%, 96% 94%, 81% 86%, 64% 98%, 45% 88%, 27% 97%, 11% 89%, 0% 96%);
+      background-image:
+        repeating-linear-gradient(12deg, rgba(255,255,255,0.16) 0 3px, rgba(0,0,0,0.03) 3px 6px);
+      pointer-events: none;
+    }
+
     .polaroid-stage-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
-      padding: 8px 0 4px;
+      padding: 4px 0 4px;
     }
     .polaroid-pile {
       position: relative;
@@ -877,8 +1005,10 @@
     <!-- 1. 표지 (절제된 우표 프레임 무드) -->
     <section class="cover" aria-label="청첩장 표지">
       <div class="stamp-frame">
-        <div class="stamp-photo">
-          <img src="cover.jpg" alt="규태와 규리" />
+        <div class="stamp-inner-border">
+          <div class="stamp-photo">
+            <img src="cover.jpg" alt="규태와 규리" />
+          </div>
         </div>
       </div>
 
@@ -899,13 +1029,28 @@
     <section aria-label="초대 말씀">
       <span class="kicker">INVITATION</span>
       <h2 class="sec-title">소중한 분들을 초대합니다</h2>
+
+      <!-- 사진 옆·가장자리에 버건디 손글씨로 겹쳐 흐르는 가안 멘트 (Reference IMG_5364) -->
+      <div class="script-moment">
+        <div class="script-photo-wrap">
+          <img src="cover.jpg" alt="규태와 규리 흑백 순간" />
+        </div>
+        <div class="script-overlay-text">
+          별것 아닌 하루가<br />
+          가장 기다려지는 날이<br />
+          되었어요.<br />
+          조용한 아침과 웃음들이<br />
+          모여 우리의 봄이<br />
+          되었습니다.
+          <span class="script-en">every quiet morning<br />became our spring.</span>
+        </div>
+      </div>
+
       <p class="greeting-body">
         함께 걸어온 계절마다<br />
-        서로의 가장 따뜻한 편이 되어 주었습니다.<br /><br />
-        이제 두 사람이 한마음으로<br />
-        새로운 시작을 약속하려 합니다.<br /><br />
-        귀한 걸음으로 축복해 주시면<br />
-        더없는 기쁨으로 간직하겠습니다.
+        서로의 가장 따뜻한 편이 되어 주었습니다.<br />
+        이제 두 사람이 한마음으로 새로운 시작을 약속합니다.<br />
+        귀한 걸음으로 축복해 주시면 더없는 기쁨으로 간직하겠습니다.
       </p>
 
       <div class="family-block">
@@ -958,11 +1103,12 @@
       <div class="dday-line" id="dday-line">규태 ♥ 규리의 결혼식이 다가오고 있어요</div>
     </section>
 
-    <!-- 4. 웨딩 갤러리 (헝크러진 폴라로이드 더미 — 누르면 한 장씩 넘겨보기) -->
-    <section aria-label="갤러리">
+    <!-- 4. 웨딩 갤러리 (파릇한 봄 세이지 종이 질감 + 마스킹 테이프 + 헝크러진 폴라로이드 더미) -->
+    <section class="gallery-band" aria-label="갤러리">
       <span class="kicker">GALLERY</span>
       <h2 class="sec-title">우리의 순간</h2>
       <div class="polaroid-stage-wrap">
+        <div class="washi-tape" aria-hidden="true"></div>
         <div class="polaroid-pile" id="polaroid-pile" role="button" tabindex="0" aria-label="폴라로이드 사진 더미, 누르면 다음 사진으로 넘어갑니다"></div>
         <div class="pile-controls">
           <button type="button" class="pile-btn" id="pile-prev" aria-label="이전 사진">‹</button>
