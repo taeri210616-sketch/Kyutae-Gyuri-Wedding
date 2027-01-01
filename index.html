@@ -173,6 +173,15 @@
       user-select: none;
       pointer-events: none;
     }
+    .cover-invite-ko {
+      margin: -4px 0 4px;
+      font-family: 'Hahmlet', serif;
+      font-size: 13.5px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      opacity: 0.92;
+    }
     @media (prefers-color-scheme: dark) {
       .save-the-date {
         filter: invert(0.92);
@@ -1147,6 +1156,7 @@
     <!-- 1. 표지 (절제된 우표 프레임 무드) -->
     <section class="cover" aria-label="청첩장 표지">
       <img class="save-the-date" src="save-the-date.png" alt="Save the date" />
+      <p class="cover-invite-ko">소중한 분들을 초대합니다.</p>
       <div class="stamp-frame">
         <div class="stamp-photo">
           <img src="cover.jpg" alt="규태와 규리" />
@@ -1155,7 +1165,6 @@
       </div>
 
       <div class="cover-text">
-        <span class="cover-line-sm">THE WEDDING OF</span>
         <div class="cover-names">KYUTAE &amp; GYURI</div>
         <div class="cover-datetime">
           APRIL 17, 2027<br />
